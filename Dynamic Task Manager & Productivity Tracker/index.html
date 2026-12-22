@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Task Manager</h1>
+        <p class="sub" id="today"></p>
+        <p class="greet" id="greet"></p>
+      </div>
+      <div class="topr"><span id="streak" class="streak"></span><button id="themeBtn" class="theme" type="button" aria-label="Toggle dark mode">Dark mode</button></div>
+    </div>
+    <div class="progress" aria-label="Overall progress">
+      <div class="bar"><span id="barFill"></span></div>
+      <span id="pct">0% complete</span>
+    </div>
+    <section class="stats" aria-label="Task summary">
+      <div class="stat"><span class="n" id="sTotal">0</span><span class="l">Total tasks</span></div>
+      <div class="stat s-progress"><span class="n" id="sProgress">0</span><span class="l">In progress</span></div>
+      <div class="stat s-done"><span class="n" id="sDone">0</span><span class="l">Completed</span></div>
+      <div class="stat s-overdue"><span class="n" id="sOverdue">0</span><span class="l">Overdue</span></div>
+    </section>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section class="card add" aria-label="Add a task">
+    <input id="taskInput" type="text" placeholder="Add a new task… (press / to jump here)" maxlength="120" aria-label="Task title">
+    <div class="row">
+      <label>Category<select id="categoryInput"></select></label>
+      <label>Priority<select id="priorityInput"></select></label>
+      <label>Status<select id="statusInput"></select></label>
+      <label>Due date<input id="dueInput" type="date"></label>
+      <button id="addBtn" type="button">Add task</button>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Filter by status"></div>
+    <div class="tools">
+      <div class="views"><button data-v="list" type="button" class="active">List</button><button data-v="board" type="button">Board</button><button data-v="cal" type="button">Calendar</button></div>
+      <select id="catFilter" aria-label="Filter by category"></select>
+      <input id="searchInput" type="search" placeholder="Search tasks" aria-label="Search tasks">
+    </div>
+  </div>
+
+  <ul id="taskList" class="task-list"></ul>
+  <p id="empty" class="empty" hidden></p>
+  <div id="board" class="board" hidden></div>
+  <div id="calendar" class="calendar" hidden></div>
+
+  <footer>
+    <span class="fl"><button id="clearBtn" type="button" class="link">Clear completed</button><button id="exportBtn" type="button" class="link">Export JSON</button><button id="importBtn" type="button" class="link">Import JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></span>
+    <span>Drag ⋮⋮ to reorder · Double-click a title to rename</span>
+  </footer>
+</main>
+
+<dialog id="editDialog">
+  <form id="editForm" method="dialog">
+    <h2>Edit task</h2>
+    <label>Title<input id="eTitle" type="text" maxlength="120" required></label>
+    <div class="grid2">
+      <label>Category<select id="eCategory"></select></label>
+      <label>Priority<select id="ePriority"></select></label>
+      <label>Status<select id="eStatus"></select></label>
+      <label>Due date<input id="eDue" type="date"></label>
+    </div>
+    <label>Tags (comma separated)<input id="eTags" type="text" placeholder="design, urgent" maxlength="80"></label>
+    <label>Notes<textarea id="eNotes" rows="3" maxlength="500"></textarea></label>
+    <div class="actions">
+      <button type="button" id="eCancel" class="ghost-btn">Cancel</button>
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+<div id="focus" class="focus" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
